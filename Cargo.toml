@@ -10,6 +10,16 @@ keywords = ["git", "ai", "cli", "commit", "llm"]
 categories = ["command-line-utilities", "development-tools"]
 license = "MIT"
 
+# Plain `cargo build --release` strips too. Not just for size: on macOS
+# arm64 the first exec of each fresh build pays syspolicyd's one-time
+# assessment of the new binary (~0.9 s at 25 MB) plus kernel page-by-page
+# code-signature validation (~24 ms + ~6.7 ms/MB per new inode) — both
+# shrink with the binary, and warm runs stay ~10 ms (measured; it is OS
+# exec machinery, not aic startup). Local release builds lose debug
+# symbols for this; `[profile.dist]` below is still the release pipeline.
+[profile.release]
+strip = true
+
 [profile.dist]
 inherits = "release"
 lto = "thin" # enable link-time optimization for a smaller binary
