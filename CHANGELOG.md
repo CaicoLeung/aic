@@ -2,13 +2,35 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.6.2] - 2026-12-10
+
+> 🎉 **0.6.2** — 4 changes · 1 contributor
+
+### Bug Fixes
+
+- Clear RustSec advisories blocking the weekly deny job (#185)
+- Clear yanked crates and serde_json advisories blocking deny (#187)
+
+### Performance
+
+- Strip release builds to cut first-exec cost (#188)
+
+### Documentation
+
+- Add agent-facing --help guide with pinned contract tests (#186)
+
+
+### Contributors
+🎉 Thanks to the 1 contributor below!
+<table><tr><td align="center"><a href="https://github.com/CaicoLeung"><img src="https://github.com/CaicoLeung.png?size=96" width="64" height="64"><br><sub><b>@CaicoLeung</b></sub></a></td></tr></table>
 ## [0.6.1] - 2026-10-30
 
-> 🎉 **0.6.1** — 1 change · 1 contributor
+> 🎉 **0.6.1** — 2 changes · 1 contributor
 
 ### Bug Fixes
 
 - Accept "path" as an alias for "file" in batch-plan changes
+- Build aarch64-apple-darwin on macos-15 (macos-14 brownout)
 
 
 ### Contributors
